@@ -7,7 +7,7 @@ import {
   FileText,
   ExternalLink,
   RefreshCw,
-  CheckCircle2
+  CheckCircle2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -24,7 +24,7 @@ export default function Profile() {
     college: "",
     degree: "",
     graduationYear: "",
-    skills: ""
+    skills: "",
   });
 
   const [busy, setBusy] = useState(false);
@@ -55,7 +55,7 @@ export default function Profile() {
             student.graduationYear || p.graduationYear || "",
           skills: Array.isArray(student.skills || p.skills)
             ? (student.skills || p.skills).join(", ")
-            : ""
+            : "",
         });
 
         setResumeUrl(
@@ -75,7 +75,7 @@ export default function Profile() {
   const update = (key, value) => {
     setForm((previous) => ({
       ...previous,
-      [key]: value
+      [key]: value,
     }));
   };
 
@@ -98,8 +98,8 @@ export default function Profile() {
           skills: form.skills
             .split(",")
             .map((skill) => skill.trim())
-            .filter(Boolean)
-        }
+            .filter(Boolean),
+        },
       };
 
       const { data } = await api.put(
@@ -123,8 +123,13 @@ export default function Profile() {
 
     if (!file) return;
 
-    if (file.type !== "application/pdf") {
-      toast.error("Only PDF resumes are allowed.");
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPdf) {
+      toast.error("Please select a PDF resume.");
+      setSelectedFile(null);
       e.target.value = "";
       return;
     }
@@ -136,6 +141,15 @@ export default function Profile() {
   const handleResumeUpload = async () => {
     if (!selectedFile) {
       toast.error("Please select a PDF resume first.");
+      return;
+    }
+
+    const isPdf =
+      selectedFile.type === "application/pdf" ||
+      selectedFile.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPdf) {
+      toast.error("Only PDF resumes are allowed.");
       return;
     }
 
@@ -172,11 +186,22 @@ export default function Profile() {
         data.message || "Resume uploaded successfully."
       );
     } catch (error) {
+      console.error("Resume upload error:", error);
+
       toast.error(
         getErrorMessage(error, "Resume upload failed.")
       );
     } finally {
       setUploading(false);
+    }
+  };
+
+  // Remove selected file
+  const removeSelectedFile = () => {
+    setSelectedFile(null);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
     }
   };
 
@@ -364,7 +389,9 @@ export default function Profile() {
             disabled={uploading}
           >
             <Upload size={17} />
-            {resumeUrl ? "Choose replacement PDF" : "Choose PDF"}
+            {resumeUrl
+              ? "Choose replacement PDF"
+              : "Choose PDF"}
           </button>
 
           {selectedFile && (
@@ -375,13 +402,7 @@ export default function Profile() {
 
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedFile(null);
-
-                  if (fileInputRef.current) {
-                    fileInputRef.current.value = "";
-                  }
-                }}
+                onClick={removeSelectedFile}
               >
                 Remove
               </button>
