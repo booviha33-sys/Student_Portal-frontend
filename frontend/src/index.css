@@ -1,0 +1,221 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ================================
+   ROOT VARIABLES
+================================ */
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #182235;
+  background: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-size: 15px;
+
+  --primary: #6554e8;
+  --primary-dark: #5544d4;
+  --text-primary: #182235;
+  --text-secondary: #68758d;
+  --border: #e8eaf2;
+  --background: #ffffff;
+}
+
+/* ================================
+   GLOBAL RESET
+================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+textarea {
+  resize: vertical;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ================================
+   RESUME UPLOAD SECTION
+================================ */
+
+.resume-section {
+  margin-top: 28px;
+}
+
+.resume-current {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  margin: 24px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fafaff;
+}
+
+.resume-file-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--primary);
+  background: #eeebff;
+  border-radius: 12px;
+}
+
+.resume-file-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.resume-file-details strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.resume-file-details span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.resume-success-icon {
+  color: #10a77a;
+  flex-shrink: 0;
+}
+
+.resume-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px 20px;
+  margin: 24px 0;
+  border: 1px dashed #c9c5ed;
+  border-radius: 14px;
+  background: #fafaff;
+  color: var(--primary);
+  text-align: center;
+}
+
+.resume-empty strong {
+  color: var(--text-primary);
+  font-size: 15px;
+}
+
+.resume-empty span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.resume-upload-area {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.selected-resume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #59647b;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.selected-resume span {
+  overflow-wrap: anywhere;
+}
+
+.selected-resume button {
+  border: none;
+  background: none;
+  color: #dc5260;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resume-hint {
+  flex-basis: 100%;
+  color: #8992a5;
+  font-size: 12px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+  .resume-current {
+    flex-wrap: wrap;
+  }
+
+  .resume-current .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .resume-upload-area {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .resume-upload-area .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
