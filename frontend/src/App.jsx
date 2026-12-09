@@ -6,12 +6,14 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
 
-// Pages
+// Public Pages
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Jobs from "./pages/Jobs";
 import JobDetails from "./pages/JobDetails";
+
+// Common Pages
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Applications from "./pages/Applications";
@@ -19,6 +21,10 @@ import Applications from "./pages/Applications";
 // Admin Pages
 import AdminStudents from "./pages/AdminStudents";
 import AdminRecruiters from "./pages/AdminRecruiters";
+
+// Recruiter Pages
+import RecruiterJobs from "./pages/RecruiterJobs";
+import RecruiterApplicants from "./pages/RecruiterApplicants";
 
 // Styles
 import "./App.css";
@@ -30,19 +36,35 @@ function App() {
 
       <main>
         <Routes>
+
           {/* =================================
               PUBLIC ROUTES
           ================================= */}
 
-          <Route path="/" element={<Home />} />
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
-          <Route path="/login" element={<Login />} />
+          <Route
+            path="/login"
+            element={<Login />}
+          />
 
-          <Route path="/register" element={<Register />} />
+          <Route
+            path="/register"
+            element={<Register />}
+          />
 
-          <Route path="/jobs" element={<Jobs />} />
+          <Route
+            path="/jobs"
+            element={<Jobs />}
+          />
 
-          <Route path="/jobs/:id" element={<JobDetails />} />
+          <Route
+            path="/jobs/:id"
+            element={<JobDetails />}
+          />
 
 
           {/* =================================
@@ -81,6 +103,7 @@ function App() {
               RECRUITER ROUTES
           ================================= */}
 
+          {/* Recruiter Dashboard */}
           <Route
             path="/recruiter"
             element={
@@ -90,11 +113,42 @@ function App() {
             }
           />
 
+          {/* Manage Opportunities */}
+          <Route
+            path="/recruiter/jobs"
+            element={
+              <ProtectedRoute allowedRoles={["recruiter"]}>
+                <RecruiterJobs />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* View Applicants for a Specific Job */}
+          <Route
+            path="/recruiter/jobs/:jobId/applicants"
+            element={
+              <ProtectedRoute allowedRoles={["recruiter"]}>
+                <RecruiterApplicants />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* View Applicants */}
+          <Route
+            path="/recruiter/applicants"
+            element={
+              <ProtectedRoute allowedRoles={["recruiter"]}>
+                <RecruiterApplicants />
+              </ProtectedRoute>
+            }
+          />
+
 
           {/* =================================
               ADMIN ROUTES
           ================================= */}
 
+          {/* Admin Root Redirect */}
           <Route
             path="/admin"
             element={
