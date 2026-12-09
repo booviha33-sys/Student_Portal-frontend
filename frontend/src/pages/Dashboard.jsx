@@ -42,7 +42,6 @@ export default function Dashboard({ role: propRole }) {
       setError("");
 
       const response = await api.get(endpoint);
-
       setData(response.data?.data || response.data);
     } catch (err) {
       console.error("Dashboard API error:", err);
@@ -83,23 +82,41 @@ export default function Dashboard({ role: propRole }) {
           icon: ClipboardCheck
         }
       ]
-    : [
-        {
-          label: isRecruiter ? "Jobs posted" : "Available opportunities",
-          value: data?.stats?.totalJobs,
-          icon: Briefcase
-        },
-        {
-          label: "Applications",
-          value: data?.stats?.totalApplications,
-          icon: FileText
-        },
-        {
-          label: isRecruiter ? "Applicants" : "Profile activity",
-          value: data?.stats?.totalUsers,
-          icon: Users
-        }
-      ];
+    : isRecruiter
+      ? [
+          {
+            label: "Jobs posted",
+            value: data?.stats?.totalJobs,
+            icon: Briefcase
+          },
+          {
+            label: "Applications",
+            value: data?.stats?.totalApplications,
+            icon: FileText
+          },
+          {
+            label: "Shortlisted",
+            value: data?.stats?.shortlistedApplications,
+            icon: Users
+          }
+        ]
+      : [
+          {
+            label: "Available opportunities",
+            value: data?.stats?.totalJobs,
+            icon: Briefcase
+          },
+          {
+            label: "Applications",
+            value: data?.stats?.totalApplications,
+            icon: FileText
+          },
+          {
+            label: "Profile activity",
+            value: data?.stats?.totalUsers,
+            icon: Users
+          }
+        ];
 
   const adminActions = [
     {
@@ -113,30 +130,6 @@ export default function Dashboard({ role: propRole }) {
       description: "Verify and manage company accounts",
       icon: Building2,
       path: "/admin/recruiters"
-    },
-    {
-      title: "Approve opportunities",
-      description: "Review job and internship postings",
-      icon: ShieldCheck,
-      path: "/admin/jobs"
-    },
-    {
-      title: "Manage applications",
-      description: "Monitor student applications",
-      icon: FileText,
-      path: "/admin/applications"
-    },
-    {
-      title: "Reports and analytics",
-      description: "View platform performance",
-      icon: BarChart3,
-      path: "/admin/analytics"
-    },
-    {
-      title: "Feedback and complaints",
-      description: "Review user feedback and reports",
-      icon: ClipboardCheck,
-      path: "/admin/feedback"
     }
   ];
 
@@ -145,13 +138,13 @@ export default function Dashboard({ role: propRole }) {
       title: "Manage opportunities",
       description: "Create and manage job postings",
       icon: Briefcase,
-      path: "/recruiter"
+      path: "/recruiter/jobs"
     },
     {
       title: "View applicants",
       description: "Review candidate applications",
       icon: Users,
-      path: "/recruiter"
+      path: "/recruiter/applicants"
     },
     {
       title: "Company profile",
@@ -190,6 +183,8 @@ export default function Dashboard({ role: propRole }) {
 
   return (
     <div className="container page-shell dashboard-page">
+
+      {/* Welcome section */}
       <section className="dashboard-welcome">
         <div>
           <span className="section-eyebrow">
@@ -213,16 +208,21 @@ export default function Dashboard({ role: propRole }) {
         </div>
 
         {isRecruiter && (
-          <Link to="/recruiter" className="button button-primary">
+          <Link
+            to="/recruiter/jobs"
+            className="button button-primary"
+          >
             <PlusCircle size={17} />
             Manage opportunities
           </Link>
         )}
       </section>
 
+      {/* Error section */}
       {error && (
         <div className="dashboard-status">
           <p>{error}</p>
+
           <button
             type="button"
             className="button button-secondary"
@@ -234,12 +234,16 @@ export default function Dashboard({ role: propRole }) {
         </div>
       )}
 
+      {/* Statistics */}
       <section className="dashboard-cards">
         {stats.map((item) => {
           const Icon = item.icon;
 
           return (
-            <div className="dashboard-stat-card" key={item.label}>
+            <div
+              className="dashboard-stat-card"
+              key={item.label}
+            >
               <span className="dash-icon violet">
                 <Icon size={23} />
               </span>
@@ -254,20 +258,21 @@ export default function Dashboard({ role: propRole }) {
         })}
       </section>
 
+      {/* Admin information */}
       {isAdmin && (
         <section className="dashboard-panel admin-welcome-panel">
           <div className="panel-heading">
             <div>
               <h2>Platform management</h2>
               <p>
-                Manage users, recruiters, opportunities and applications
-                from one place.
+                Manage users and recruiters from one place.
               </p>
             </div>
           </div>
 
           <div className="admin-info">
             <ShieldCheck size={25} />
+
             <div>
               <strong>Administrator access</strong>
               <p>
@@ -279,10 +284,14 @@ export default function Dashboard({ role: propRole }) {
         </section>
       )}
 
+      {/* Quick actions */}
       <section className="dashboard-panel">
         <div className="panel-heading">
           <div>
-            <h2>{isAdmin ? "Management sections" : "Quick actions"}</h2>
+            <h2>
+              {isAdmin ? "Management sections" : "Quick actions"}
+            </h2>
+
             <p>
               {isAdmin
                 ? "Choose a section to manage CareerBridge."
@@ -296,7 +305,10 @@ export default function Dashboard({ role: propRole }) {
             const Icon = action.icon;
 
             return (
-              <Link to={action.path} key={action.title}>
+              <Link
+                to={action.path}
+                key={action.title}
+              >
                 <Icon size={23} />
 
                 <span>
@@ -310,6 +322,7 @@ export default function Dashboard({ role: propRole }) {
           })}
         </div>
       </section>
+
     </div>
   );
 }
